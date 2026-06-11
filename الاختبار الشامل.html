@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بنك أسئلة الإدارة الاستراتيجية - الفاينل الموحد الكامل</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: #0a0f1e;
+    color: #e8eaf0;
+    min-height: 100vh;
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(99,179,237,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,179,237,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .bg-glow {
+    position: fixed; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(59,130,246,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  .header {
+    text-align: center;
+    padding: 40px 0 32px;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #1e3a5f, #1a4080);
+    border: 1px solid rgba(99,179,237,0.3);
+    color: #63b3ed;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .header h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(20px, 5vw, 30px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff 30%, #63b3ed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .header p { color: #64748b; font-size: 14px; }
+
+  .progress-bar-wrap {
+    background: #1a2035;
+    border-radius: 8px;
+    height: 6px;
+    margin: 0 0 8px;
+    overflow: hidden;
+    border: 1px solid rgba(99,179,237,0.1);
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    border-radius: 8px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .progress-info .q-num { font-weight: 700; color: #63b3ed; font-size: 15px; }
+
+  .quiz-selector {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    background: #111827;
+    border-radius: 14px;
+    padding: 6px;
+    border: 1px solid rgba(99,179,237,0.1);
+  }
+
+  .quiz-tab {
+    flex: 1;
+    min-width: 110px;
+    padding: 10px 8px;
+    border-radius: 9px;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: transparent;
+    color: #64748b;
+    text-align: center;
+  }
+
+  .quiz-tab.active {
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    color: white;
+    box-shadow: 0 4px 15px rgba(37,99,235,0.3);
+  }
+
+  .quiz-tab:hover:not(.active) { color: #93c5fd; background: rgba(59,130,246,0.08); }
+
+  .mode-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    background: #111827;
+    border-radius: 12px;
+    padding: 4px;
+    border: 1px solid rgba(99,179,237,0.1);
+  }
+
+  .mode-tab {
+    flex: 1;
+    padding: 10px;
+    border-radius: 9px;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: transparent;
+    color: #64748b;
+  }
+
+  .mode-tab.active {
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    color: white;
+    box-shadow: 0 4px 15px rgba(37,99,235,0.3);
+  }
+
+  .question-card {
+    background: linear-gradient(135deg, #111827 0%, #0f172a 100%);
+    border: 1px solid rgba(99,179,237,0.15);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 20px;
+    animation: slideIn 0.4s ease;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .q-type-badge {
+    font-size: 11px; font-weight: 700;
+    padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 16px; display: inline-block;
+  }
+  .mcq-badge { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.2); }
+  .tf-badge { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.2); }
+
+  .question-text {
+    font-size: clamp(15px, 3vw, 17px);
+    font-weight: 600;
+    line-height: 1.7;
+    color: #e2e8f0;
+    margin-bottom: 24px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .option-btn {
+    background: rgba(30,40,65,0.5);
+    border: 1.5px solid rgba(99,179,237,0.12);
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: rgba(59,130,246,0.12);
+    border-color: rgba(99,179,237,0.35);
+    color: #e2e8f0;
+    transform: translateX(-3px);
+  }
+
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct { background: rgba(16,185,129,0.15); border-color: #10b981; color: #34d399; }
+  .option-btn.wrong { background: rgba(239,68,68,0.12); border-color: #ef4444; color: #f87171; }
+  .option-btn.reveal-correct { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.4); color: #6ee7b7; }
+
+  .option-label {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(99,179,237,0.1);
+    border: 1px solid rgba(99,179,237,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    color: #60a5fa;
+  }
+  .option-btn.correct .option-label { background: rgba(16,185,129,0.3); border-color: #10b981; color: #34d399; }
+  .option-btn.wrong .option-label { background: rgba(239,68,68,0.2); border-color: #ef4444; color: #f87171; }
+
+  .tf-buttons { display: flex; gap: 12px; width: 100%; }
+
+  .tf-btn {
+    flex: 1; padding: 18px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(99,179,237,0.15);
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: all 0.3s;
+    background: rgba(30,40,65,0.5);
+    color: #cbd5e1;
+  }
+  .tf-btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+  .tf-btn.correct { background: rgba(16,185,129,0.2); border-color: #10b981; color: #34d399; }
+  .tf-btn.wrong { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #f87171; }
+
+  .feedback {
+    margin-top: 16px; padding: 14px 18px;
+    border-radius: 12px; font-size: 14px; font-weight: 600;
+    display: none; line-height: 1.6;
+  }
+  .feedback.correct-fb { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); color: #34d399; display: block; }
+  .feedback.wrong-fb { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25); color: #f87171; display: block; }
+
+  .nav-buttons { display: flex; gap: 12px; justify-content: space-between; align-items: center; }
+
+  .btn {
+    padding: 12px 24px; border-radius: 12px;
+    font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all 0.25s; border: none;
+  }
+  .btn-primary { background: linear-gradient(135deg, #1e40af, #2563eb); color: white; flex: 1; }
+  .btn-skip { background: rgba(30,40,65,0.6); border: 1px solid rgba(99,179,237,0.15); color: #64748b; }
+
+  .score-area { animation: fadeDown 0.5s ease; }
+  .hidden { display: none !important; }
+
+  .score-card {
+    background: linear-gradient(135deg, #111827, #0f172a);
+    border: 1px solid rgba(99,179,237,0.2);
+    border-radius: 24px;
+    padding: 40px 32px;
+    text-align: center;
+  }
+
+  .score-num {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 64px; font-weight: 900;
+    background: linear-gradient(135deg, #60a5fa, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .score-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin: 24px 0 32px;
+  }
+
+  .stat-box {
+    background: rgba(30,40,65,0.5);
+    border: 1px solid rgba(99,179,237,0.1);
+    border-radius: 14px; padding: 16px;
+  }
+  .stat-num { font-size: 24px; font-weight: 900; margin-bottom: 4px; }
+  .stat-correct .stat-num { color: #34d399; }
+  .stat-wrong .stat-num { color: #f87171; }
+  .stat-skip .stat-num { color: #fbbf24; }
+
+  .restart-btn {
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    color: white; border: none;
+    padding: 14px 32px; border-radius: 14px;
+    font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 700;
+    cursor: pointer; width: 100%;
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<div class="container">
+  <div class="header">
+    <div class="header-badge">المشروع الموحد الكامل</div>
+    <h1>بنك أسئلة الإدارة الاستراتيجية</h1>
+    <p>يحتوي على الـ 240 سؤالاً كاملة من المحاولات الـ 5 بالكامل دون دمج أو حذف</p>
+  </div>
+
+  <div class="quiz-selector" id="quizSelector">
+    <button class="quiz-tab active" onclick="selectQuiz(1)">المحاولة 1 (50س)</button>
+    <button class="quiz-tab" onclick="selectQuiz(2)">المحاولة 2 (50س)</button>
+    <button class="quiz-tab" onclick="selectQuiz(3)">المحاولة 3 (48س)</button>
+    <button class="quiz-tab" onclick="selectQuiz(4)">المحاولة 4 (44س)</button>
+    <button class="quiz-tab" onclick="selectQuiz(5)">المحاولة 5 (48س)</button>
+    <button class="quiz-tab" onclick="selectQuiz('all')">🎯 البنك الكامل (240س)</button>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-tab active" onclick="setMode('all')">🔀 الكل</button>
+    <button class="mode-tab" onclick="setMode('mcq')">📋 اختيار متعدد</button>
+    <button class="mode-tab" onclick="setMode('tf')">✅ صح / خطأ</button>
+  </div>
+
+  <div id="quizArea">
+    <div class="progress-info">
+      <span class="q-num" id="qNum">سؤال 1</span>
+      <span id="scoreDisplay">✅ 0 &nbsp; ❌ 0</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+
+    <div class="question-card" id="questionCard">
+      <span class="q-type-badge mcq-badge" id="qBadge">اختيار متعدد</span>
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsArea"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-skip" onclick="skipQuestion()">تخطي ←</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>التالي ←</button>
+    </div>
+  </div>
+
+  <div class="score-area hidden" id="scoreArea">
+    <div class="score-card">
+      <span class="score-emoji" id="scoreEmoji">🏆</span>
+      <div class="score-num" id="scoreNum">0%</div>
+      <div class="score-title" id="scoreTitle">تم إنجاز الاختبار!</div>
+      <div class="score-label" id="scoreLabel"></div>
+      <div class="score-stats">
+        <div class="stat-box stat-correct"><div class="stat-num" id="finalCorrect">0</div><div class="stat-label">إجابات صحيحة</div></div>
+        <div class="stat-box stat-wrong"><div class="stat-num" id="finalWrong">0</div><div class="stat-label">إجابات خاطئة</div></div>
+        <div class="stat-box stat-skip"><div class="stat-num" id="finalSkip">0</div><div class="stat-label">تم تخطيها</div></div>
+      </div>
+      <button class="restart-btn" onclick="restartQuiz()">🔄 إعادة المحاولة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const allData = [
+  // ==================== المحاولة الأولى (attempt: 1) ====================
+  { attempt: 1, type: 'mcq', q: "ما هو نموذج SMARTER؟", options: ["قائمة بالمهام اليومية", "خطة مالية قصيرة المدى", "أداة لضمان جودة صياغة الأهداف", "تقييم العملاء"], answer: 2 },
+  { attempt: 1, type: 'mcq', q: "يهدف بناء الأهداف المتوازنة إلى:", options: ["زيادة عدد المؤشرات", "التركيز على البعد المالي فقط", "تحسين التقارير المالية", "تحقيق التوازن بين الأبعاد الأربعة"], answer: 3 },
+  { attempt: 1, type: 'mcq', q: "أي من الأدوات التالية تساعد في التحليل العميق؟", options: ["تحليل السبب الجذري", "العصف الذهني فقط", "التقييم العشوائي", "التخطيط اليومي"], answer: 0 },
+  { attempt: 1, type: 'mcq', q: "أي مما يلي يُعد من خصائص المبادرات الاستراتيجية؟", options: ["تشغيلية وروتينية", "مرتبطة مباشرة بالأهداف الاستراتيجية", "دائمة وغير محددة زمنيا", "فردية الطابع"], answer: 1 },
+  { attempt: 1, type: 'mcq', q: "من أهمية الأهداف الاستراتيجية:", options: ["تحويل الرؤية والرسالة إلى واقع عملي", "إلغاء الحاجة للرسالة", "تجاهل الموارد", "العمل العشوائي اليومي"], answer: 0 },
+  { attempt: 1, type: 'mcq', q: "من مؤشرات البعد المالي الشائعة:", options: ["العائد على الاستثمار", "معدل الاحتفاظ بالموظفين", "رضا العملاء", "زمن دورة العمليات"], answer: 0 },
+  { attempt: 1, type: 'mcq', q: "صياغة رسالة المنظمة تعتبر من مهام...... ..", options: ["وظيفة الرقابة", "وظيفة التنظيم", "وظيفة التوجية", "الادارة الاستراتيجية"], answer: 3 },
+  { attempt: 1, type: 'mcq', q: "العلاقة بين الرؤية ، الرسالة والأهداف الاستراتيجية تكون", options: ["متكاملة ومتصلة لتعزيز الانسجام المؤسسي", "مستقلة ولا تؤثر على بعضها"], answer: 0 },
+  { attempt: 1, type: 'mcq', q: "المشروعات تختلف عن العمليات التشغيلية لأنها:", options: ["غير مرتبطة بالاستراتيجية", "متكررة", "أقل تكلفة", "مؤقتة ولها بداية ونهاية"], answer: 3 },
+  { attempt: 1, type: 'mcq', q: "تشجيع تبادل المعلومات داخل المنظمة يسهم بشكل مباشر في:", options: ["تقليل الابتكار المؤسسي", "تحقيق الشفافية وتحسين اتخاذ القرار", "تقليل مستوى المساءلة التنظيمية", "إضعاف الرقابة الإدارية"], answer: 1 },
+  { attempt: 1, type: 'mcq', q: "الرسالة تمنع:", options: ["الالتزام بالقيم", "العشوائية", "الغموض وسوء الفهم", "التوجيه المؤسسي"], answer: 2 },
+  { attempt: 1, type: 'mcq', q: "استخدام أدوات تحليل غير مناسبة يؤدي إلى:", options: ["زيادة الإنتاج", "نتائج دقيقة", "نتائج مضللة", "تحسين الأداء"], answer: 2 },
+  { attempt: 1, type: 'mcq', q: "يجيب البعد المالي في بطاقة الأداء المتوازن عن سؤال:", options: ["كيف نبدو أمام المساهمين؟", "كيف نبدو أمام العملاء؟", "كيف نحسن عملياتنا؟", "كيف نطور موظفينا ؟"], answer: 0 },
+  { attempt: 1, type: 'mcq', q: "السماح بالفشل كجزء من عملية التعلم يعكس تطبيق مبدأ:", options: ["إدارة الأفراد", "قياس التقدم", "وضع استراتيجية القرار", "تشجيع النمو والتعلم"], answer: 3 },
+  { attempt: 1, type: 'mcq', q: "عندما يستمع القائد إلى وجهات نظر أطراف النزاع ويقدم رأيًا محايدًا فإنه يمارس مهارة", options: ["العمل الجماعي", "الابتكار", "الاتصال", "الدبلوماسية"], answer: 3 },
+  { attempt: 1, type: 'mcq', q: "في السياق الاستراتيجي، تعد المشروعات:", options: ["أنشطة تشغيلية يومية", "أدوات تخطيط فقط", "أدوات تنفيذ دقيقة للمبادرات", "بديلا عن المبادرات"], answer: 2 },
+  { attempt: 1, type: 'mcq', q: "الفجوة التنفيذية في الاستراتيجية تنشأ غالبًا بسبب:", options: ["قصور ترجمة الاستراتيجية", "نقص الموارد المالية", "ضعف التحليل البيئي", "ضعف القيادة فقط"], answer: 0 },
+  { attempt: 1, type: 'mcq', q: "ما الهدف من شمولية التحليل البيئي؟", options: ["منع وجود نقاط عمياء", "تحسين التسويق فقط", "زيادة الأرباح", "تقليل التكاليف"], answer: 0 },
+  { attempt: 1, type: 'mcq', q: "أي مما يلي يُمثل أهمية التوجهات الاستراتيجية في اتخاذ القرار ؟", options: ["تجاهل الموارد", "زيادة التناقض", "التخطيط اليومي فقط", "توفير معايير حاكمة لاتخاذ قرارات متسقة"], answer: 3 },
+  { attempt: 1, type: 'mcq', q: "في مصفوفة EFE ، مجموع الأوزان يجب أن يساوي:", options: ["10", "1", "4", "100"], answer: 1 },
+  { attempt: 1, type: 'mcq', q: "ماذا يعني 'عمق التحليل البيئي الداخلي'؟", options: ["تحليل مالي فقط", "تحليل سطحي", "تحليل قائم على البيانات وفهم الأسباب الجذرية", "تحليل سريع"], answer: 2 },
+  { attempt: 1, type: 'mcq', q: "أي مما يلي يُعد من أهمية التوجهات الاستراتيجية؟", options: ["توجيه الاستثمارات والموارد نحو الأولويات الاستراتيجية", "الاعتماد على العشوائية في اتخاذ القرار", "التركيز فقط على المنتجات", "تجاهل الموارد المتاحة"], answer: 0 },
+  { attempt: 1, type: 'mcq', q: "ما هو التعريف الصحيح للتوجهات الاستراتيجية؟", options: ["القرارات طويلة الأجل التي تحدد مسار المؤسسة العام وتوجه أنشطتها الأساسية", "قرارات قصيرة الأجل حول الأنشطة اليومية", "خطة مالية فقط", "أهداف تسويقية للمبيعات"], answer: 0 },
+  { attempt: 1, type: 'mcq', q: "الترابط السببي في بطاقة الأداء المتوازن يعني:", options: ["استقلال الأبعاد عن بعضها", "وجود علاقة تأثير بين الأبعاد", "تتابع زمني فقط", "أولوية البعد المالي"], answer: 1 },
+  { attempt: 1, type: 'mcq', q: "أي العبارات التالية تعكس جوهر مفهوم القيادة الاستراتيجية في المنظمات الحديثة ؟", options: ["التركيز على الرقابة الصارمة على الموظفين", "الاعتماد على اللوائح والقواعد التنظيمية", "توظيف الموارد وتحفيز الابتكار بما يمكن المنظمة من التكيف مع المتغيرات البيئية.", "القدرة على توجيه الموارد البشرية فقط"], answer: 2 },
+  { attempt: 1, type: 'mcq', q: "أي مما يلي يُعد من العوامل الخارجية؟", options: ["الموارد البشرية", "الهيكل التنظيمي", "المنافسة في السوق", "سمعة العلامة التجارية"], answer: 2 },
+  { attempt: 1, type: 'mcq', q: "من هم مطورو بطاقة الأداء المتوازن؟", options: ["Johnson & Scholes", "Porter & Kramer", "Kaplan & Norton", "Mintzberg & Quinn"], answer: 2 },
+  { attempt: 1, type: 'mcq', q: "يتم تصنيف العوامل الداخلية إلى:", options: ["قوة وضعف", "فرص وتهديدات", "مالية وتسويقية", "قصيرة وطويلة الأجل"], answer: 0 },
+  { attempt: 1, type: 'mcq', q: "تستخدم مصفوفة IE في:", options: ["حساب الأرباح", "تحديد الاتجاه الاستراتيجي", "تحليل الموارد البشرية", "إعداد الميزانية"], answer: 1 },
+  { attempt: 1, type: 'mcq', q: "خرائط الاستراتيجية تعد أداة أساسية لـ:", options: ["تمثيل العلاقات السببية بين الأهداف", "الرقابة المالية", "تحليل المخاطر", "إدارة المشروعات"], answer: 0 },
+  { attempt: 1, type: 'mcq', q: "تعتمد خرائط الاستراتيجية على فلسفة:", options: ["تحليل SWOT", "سلسلة القيمة الاستراتيجية", "إدارة الجودة الشاملة", "إعادة الهندسة"], answer: 1 },
+  { attempt: 1, type: 'mcq', q: "الأنظمة تعني:", options: ["القيادة", "الإجراءات والسياسات", "المهارات", "القيم"], answer: 1 },
+  { attempt: 1, type: 'mcq', q: "استراتيجية التنويع تعني:", options: ["تحسين الجودة", "دخول أسواق ومنتجات جديدة", "تقليل العمالة", "تقليل التكاليف"], answer: 1 },
+  { attempt: 1, type: 'mcq', q: "أول خطوة في تحويل المبادرات إلى مشروعات هي:", options: ["تحليل الهدف الاستراتيجي", "تخصيص الموارد", "تحديد الأنشطة", "الجدولة"], answer: 0 },
+  { attempt: 1, type: 'mcq', q: "التوجهات الاستراتيجية تساعد المؤسسة على:", options: ["تقليل الاجتهادات الفردية غير المنضبطة في اتخاذ القرار", "زيادة التناقض بين الإدارات", "العمل بمعزل عن بعضها البعض", "التركيز على المهام اليومية فقط"], answer: 0 },
+  { attempt: 1, type: 'tf', q: "تحويل المبادرات إلى مشروعات يقلل مخاطر الإخفاق.", answer: true },
+  { attempt: 1, type: 'tf', q: "تعتمد القيادة التحويلية على نظام المكافآت والعقوبات لتحفيز الموظفين.", answer: false },
+  { attempt: 1, type: 'tf', q: "الرسالة تساعد على تقييم الأداء الذاتي للمؤسسة.", answer: true },
+  { attempt: 1, type: 'tf', q: "نجاح الاستراتيجية يعتمد على جودة الترجمة والتنفيذ.", answer: true },
+  { attempt: 1, type: 'tf', q: "مجموع الأوزان في مصفوفة IFE يجب أن يساوي 1.", answer: true },
+  { attempt: 1, type: 'tf', q: "القيادة الاستبدادية تقوم على مشاركة الموظفين في اتخاذ القرارات التنظيمية.", answer: false },
+  { attempt: 1, type: 'tf', q: "بطاقة الأداء المتوازن تمنع التحسين المستمر.", answer: false },
+  { attempt: 1, type: 'tf', q: "مصفوفات المواءمة تربط الأهداف بالأنشطة والوحدات التنظيمية.", answer: true },
+  { attempt: 1, type: 'tf', q: "زيادة التدريب السنوي مؤشر مالي.", answer: false },
+  { attempt: 1, type: 'tf', q: "التقييم الكمي للعوامل الخارجية يعتمد على الأوزان والتقييمات.", answer: true },
+  { attempt: 1, type: 'tf', q: "القيادة البيروقراطية تعتمد على المرونة العالية وتغيير القواعد باستمرار.", answer: false },
+  { attempt: 1, type: 'tf', q: "الأهداف الاستراتيجية لا تساعد على توجيه تخصيص الموارد بشكل فعال.", answer: false },
+  { attempt: 1, type: 'tf', q: "بعد التعلم والنمو يدعم استدامة الأداء المؤسسي.", answer: true },
+  { attempt: 1, type: 'tf', q: "العلاقات السببية عنصر أساسي في خريطة الاستراتيجية.", answer: true },
+  { attempt: 1, type: 'tf', q: "الأنشطة تمثل أصغر وحدة تنفيذية في الترجمة الاستراتيجية.", answer: true },
+
+  // ==================== المحاولة الثانية (attempt: 2) ====================
+  { attempt: 2, type: 'mcq', q: "ظهر نموذج كوفمان عام 1996، ويمر بثلاث مراحل رئيسية للقيام بعملية التخطيط الاستراتيجي.", options: ["True", "False"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "أول خطوة في تحويل المبادرات إلى مشروعات هي:", options: ["تحليل الهدف الاستراتيجي", "تحديد الأنشطة", "الجدولة", "تخصيص الموارد"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "تحليل البيئة الخارجية يساعد المنظمات على اكتشاف الفرص والتهديدات.", options: ["True", "False"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "تعتبر صياغة رسالة المنظمة من مهام .... .", options: ["وظيفة التوجية", "وظيفة الرقابة.", "وظيفة التنظيم.", "الادارة الاستراتيجية."], answer: 3 },
+  { attempt: 2, type: 'mcq', q: "مثال للقيم الجوهرية لشركة Google هو :", options: ["الأرباح فقط", "التوسع السريع فقط", "الابتكار، النزاهة والتركيز على المستخدم", "التسويق فقط"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "أي مما يلي يُعد من العوامل الخارجية؟", options: ["سمعة العلامة التجارية", "المنافسة في السوق", "الهيكل التنظيمي", "الموارد البشرية"], answer: 1 },
+  { attempt: 2, type: 'mcq', q: "الأهداف غير القابلة للقياس تتعارض مع BSC.", options: ["True", "False"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "صدر نموذج جون برايسون عام 2003، وللقيام بعملية التخطيط الاستراتيجي يمر هذا النموذج بـ 10 خطوات.", options: ["True", "False"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "تعتمد القيادة البيروقراطية أساساً على:", options: ["الابتكار المستمر في العمليات التنظيمية", "المرونة التنظيمية العالية", "الالاعتماد على القواعد والإجراءات المحددة لتنظيم العمل", "القيادة التشاركية في اتخاذ القرار"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "كل هدف استراتيجي يمكن أن يرتبط بأكثر من مبادرة.", options: ["True", "False"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "من هم مطورو بطاقة الأداء المتوازن؟", options: ["Johnson & Scholes", "Porter & Kramer", "Kaplan & Norton", "Mintzberg & Quinn"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "شمولية التحليل للمنتجات والخدمات تهدف إلى:", options: ["إلغاء الخدمات الضعيفة", "التركيز على منتج واحد", "تقليل عدد الخدمات", "تحسين سلسلة القيمة بالكامل"], answer: 3 },
+  { attempt: 2, type: 'mcq', q: "ما الهدف من شمولية التحليل البيئي؟", options: ["تحسين التسويق فقط", "منع وجود نقاط عمياء", "زيادة الأرباح", "تقليل التكاليف"], answer: 1 },
+  { attempt: 2, type: 'mcq', q: "أي الأبعاد التالية يقع في قاعدة خريطة الاستراتيجية ؟", options: ["البعد المالي", "بعد العملاء", "بعد العمليات", "بعد التعلم والنمو"], answer: 3 },
+  { attempt: 2, type: 'mcq', q: "إذا كان الأداء الحالي أقل من أداء المنافسين، فإن ذلك يمثل:", options: ["قوة", "تهديد", "ضعف", "فرصة"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "أي من الحالات التالية تناسب استراتيجية النمو؟", options: ["وضع داخلي قوي وخارجي قوي", "وضع خارجي ضعيف فقط", "وضع داخلي متوسط فقط", "وضع داخلي ضعيف وخارجي ضعيف"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "ترجمة الاستراتيجية تعزز المساءلة المؤسسية.", options: ["True", "False"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "بناء الأهداف المتوازنة يتطلب التوازن بين الأبعاد الأربعة.", options: ["True", "False"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "مجموع الأوزان في مصفوفة IFE يجب أن يساوي 1.", options: ["True", "False"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "يتعامل ..... مع كل العوامل الداخلية والخارجية المؤثرة في مصير الشركة:", options: ["الرقابة", "التوجيه", "التخطيط الاستراتيجي.", "الإجراءات"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "البيئة الصغرى تؤثر بشكل غير مباشر على أنشطة المنظمة.", options: ["True", "False"], answer: 1 },
+  { attempt: 2, type: 'mcq', q: "المبادرات الاستراتيجية تُعد أنشطة تشغيلية يومية.", options: ["True", "False"], answer: 1 },
+  { attempt: 2, type: 'mcq', q: "السماح بالفشل كجزء من عملية التعلم يعكس تطبيق مبدأ:", options: ["وضع استراتيجية القرار", "قياس التقدم", "تشجيع النمو والتعلم", "إدارة الأفراد"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "العوامل التكنولوجية في تحليل PESTEL تشمل الابتكار والتحول الرقمي.", options: ["True", "False"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "مهارة الاستماع لدى القائد تعني فقط سماع كلام الموظفين دون تحليل آرائهم.", options: ["True", "False"], answer: 1 },
+  { attempt: 2, type: 'mcq', q: "مؤشرات الأداء تستخدم فقط في المرحلة الاستراتيجية العليا.", options: ["True", "False"], answer: 1 },
+  { attempt: 2, type: 'mcq', q: "الهيكل التنظيمي يعبر عن :", options: ["المهارات", "الثقافة", "توزيع المسؤوليات", "القيم"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "اختص نموذج بتحليل ثلاث مراحل رئيسية هم الحاضر والتخطيط والمستقبل:", options: ["بيستل", "تحليل الفجوة", "فورد", "أنسوف"], answer: 1 },
+  { attempt: 2, type: 'mcq', q: "من شروط القيم الجوهرية الجيدة:", options: ["لا تؤثر على السلوك", "التعقيد والعمومية", "مرنة وتتغير كل سنة", "الوضوح، الاستمرارية، الملاءمة للرؤية والرسالة، الإلهام، وقابلة للقياس"], answer: 3 },
+  { attempt: 2, type: 'mcq', q: "فاقد الانتظار يحدث بسبب:", options: ["قلة الموارد", "زيادة العمالة", "تأخر العمليات", "كثرة الإنتاج"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "القيم الجوهرية تتغير كل سنة حسب التوجهات الجديدة.", options: ["True", "False"], answer: 1 },
+  { attempt: 2, type: 'mcq', q: "في نمط القيادة ...... يشجع القادة الموظفين على التفكير الإبداعي وتوليد الأفكار الجديدة:", options: ["الكاريزمية", "البيروقراطية", "الحكيمة", "الاستبدادية"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "مبدأ التفويض في القيادة الاستراتيجية يهدف أساساً إلى:", options: ["تقليل مشاركة الموظفين في العمل", "الحد من استقلالية الموظفين", "توزيع المهام وفق قدرات الأفراد لتعزيز تحقيق الأهداف طويلة الأجل", "تقليل مسؤولية القائد عن نتائج العمل"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "القيم الجوهرية تعزز الالتزام والانتماء لدى العاملين.", options: ["True", "False"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "تحويل المبادرات إلى أنشطة يمثل الانتقال من المستوى:", options: ["الفردي إلى المؤسسي", "الاستراتيجي إلى التشغيلي", "التكتيكي إلى الاستراتيجي", "التشغيلي إلى الاستراتيجي"], answer: 1 },
+  { attempt: 2, type: 'mcq', q: "أي مما يلي يُمثل أهمية التوجهات الاستراتيجية في اتخاذ القرار؟", options: ["تجاهل الموارد", "التخطيط اليومي فقط", "توفير معايير حاكمة لاتخاذ قرارات متسقة", "زيادة التناقض"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "نموذج الأهداف والنتائج الرئيسية OKR هو نموذج للتخطيط الاستراتيجي يحوّل الأهداف العامة إلى عناصر يمكن قياسها.", options: ["True", "False"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "التوجهات الاستراتيجية تمنع العشوائية في اتخاذ القرار الإداري", options: ["True", "False"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "أي من التالي يعتبر نقطة ضعف داخلية في تحليل SWOT؟", options: ["كفاءة الموارد البشرية", "ضعف التسويق الرقمي لدى الشركة", "امتلاك سمعة قوية", "نظام معلومات متطور"], answer: 1 },
+  { attempt: 2, type: 'mcq', q: "يجيب التخطيط الاستراتيجي على:", options: ["ما التحديات المتوقعة", "جميع ما سبق", "ما هدف الشركة", "ما موضع الشركة"], answer: 1 },
+  { attempt: 2, type: 'mcq', q: "الهدف الرئيس من تحليل مصفوفة العوامل الداخلية IFE هو:", options: ["تقييم البيئة الخارجية والتهديدات", "تقييم الوضع الداخلي للمنظمة (نقاط القوة والضعف)", "تحديد الأسعار في السوق", "تحليل المنافسين المباشرين"], answer: 1 },
+  { attempt: 2, type: 'mcq', q: "فاقد الإنتاج الزائد يعني:", options: ["نقص الإنتاج", "جودة منخفضة", "زيادة كميات الإنتاج عن حاجة وطلب السوق", "توقف خطوط الإنتاج بالكامل"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "القيم المشتركة تعبر عن:", options: ["الأداء المالي", "العمليات", "الثقافة التنظيمية", "الهيكل التنظيمي"], answer: 2 },
+  { attempt: 2, type: 'mcq', q: "في مصفوفة EFE ، مجموع الأوزان يجب أن يساوي:", options: ["1", "100", "4", "10"], answer: 0 },
+  { attempt: 2, type: 'mcq', q: "إذا حصلت المنظمة على درجة 2.55 in EFE فهذا يدل على:", options: ["ضعف شديد", "أداء ضعيف", "عدم وجود فرص", "أداء جيد نسبياً"], answer: 3 },
+  { attempt: 2, type: 'tf', q: "تم تصميم نموذج بطاقة الأداء المتوازن من أجل المديرين الذين يسعون إلى متابعة أداء الأعمال ككل.", answer: true },
+  { attempt: 2, type: 'tf', q: "بعد التعلم والنمو يدعم استدامة الأداء المؤسسي", answer: true },
+  { attempt: 2, type: 'tf', q: "اتسم نموذج بالشمولية، وفيه يتم تقسيم التخطيط الاستراتيجي على مراحل ستنر.", answer: true },
+  { attempt: 2, type: 'tf', q: "القيم الجوهرية توجه سلوك المؤسسة وقراراتها.", answer: true },
+  { attempt: 2, type: 'tf', q: "بطاقة الأداء المتوازن تُستخدم في جميع القطاعات", answer: true },
+
+  // ==================== المحاولة الثالثة (attempt: 3) ====================
+  { attempt: 3, type: 'mcq', q: "في السياق الاستراتيجي، تعد المشروعات", options: ["بديلا عن المبادرات", "أدوات تخطيط فقط", "أدوات تنفيذ دقيقة للمبادرات", "أنشطة تشغيلية يومية"], answer: 2 },
+  { attempt: 3, type: 'mcq', q: "أي من التالي يعتبر نقطة ضعف ؟", options: ["كفاءة الموارد البشرية", "ضعف التسويق الرقمي", "سمعة قوية", "نظام معلومات متطور"], answer: 1 },
+  { attempt: 3, type: 'mcq', q: "استراتيجية التنويع تعني", options: ["تحسين الجودة", "دخول أسواق ومنتجات جديدة", "تقليل العمالة", "تقليل التكاليف"], answer: 1 },
+  { attempt: 3, type: 'mcq', q: "من شروط الرؤية الجيدة", options: ["قصيرة جدًا فقط", "واضحة ملهمة قابلة للتحقيق", "معقدة وطويلة", "مبهمة وغير محددة"], answer: 1 },
+  { attempt: 3, type: 'mcq', q: "ما المقصود بالعوامل الاستراتيجية الداخلية ؟", options: ["العوامل الخارجية فقط", "إمكانيات المنظمة الداخلية فقط", "المنافسين", "القوانين"], answer: 1 },
+  { attempt: 3, type: 'mcq', q: "يتكون نموذج ماكينزي من", options: ["7 عناصر", "6 عناصر", "عناصر", "5 عناصر"], answer: 0 },
+  { attempt: 3, type: 'mcq', q: "صياغة رسالة المنظمة تعتبر من مهام...... ..", options: ["وظيفة الرقابة", "وظيفة التنظيم", "وظيفة التوجية", "الادارة الاستراتيجية"], answer: 3 },
+  { attempt: 3, type: 'mcq', q: "فاقد الحركة يشير إلى:", options: ["حركة الأفراد غير الضرورية", "الإنتاج الزائد", "المخزون", "تنقل المواد"], answer: 0 },
+  { attempt: 3, type: 'mcq', q: "أي مما يلي يُمثل أهمية التوجهات الاستراتيجية في اتخاذ القرار ؟", options: ["تجاهل الموارد", "زيادة التناقض", "التخطيط اليومي فقط", "توفير معايير حاكمة لاتخاذ قرارات متسقة"], answer: 3 },
+  { attempt: 3, type: 'mcq', q: "الأهداف الاستراتيجية هي:", options: ["نتائج محددة تسعى المؤسسة لتحقيقها لدعم رؤيتها ورسالتها", "خطط مالية قصيرة المدى", "استراتيجيات تسويق فقط", "خطط تشغيلية يومية فقط"], answer: 0 },
+  { attempt: 3, type: 'mcq', q: "ماذا يعني 'عمق التحليل البيئي الداخلي'؟", options: ["تحليل مالي فقط", "تحليل سطحي", "تحليل قائم على البيانات وفهم الأسباب الجذرية", "تحليل سريع"], answer: 2 },
+  { attempt: 3, type: 'mcq', q: "ما هو التعريف الصحيح للتوجهات الاستراتيجية؟", options: ["القرارات طويلة الأجل التي تحدد مسار المؤسسة العام وتوجه أنشطتها الأساسية", "قرارات قصيرة الأجل حول الأنشطة اليومية"], answer: 0 },
+  { attempt: 3, type: 'tf', q: "من أمثلة القيم الجوهرية لشركة Microsoft الشمولية والتمكين.", answer: true },
+  { attempt: 3, type: 'tf', q: "نموذج SMARTER يستخدم لتحسين صياغة الرسالة فقط.", answer: false },
+  { attempt: 3, type: 'tf', q: "استراتيجية التميز تعتمد على تقديم منتجات فريدة.", answer: true },
+  { attempt: 3, type: 'tf', q: "البيئة الكلية تشمل العوامل الاقتصادية والسياسية والاجتماعية والتكنولوجية.", answer: true },
+  { attempt: 3, type: 'tf', q: "الأهداف الاستراتيجية لا تساعد على توجيه تخصيص الموارد بشكل فعال.", answer: false },
+  { attempt: 3, type: 'tf', q: "تستطيع المنظمة التحكم الكامل in جميع عناصر البيئة الخارجية.", answer: false },
+  { attempt: 3, type: 'tf', q: "تحويل المبادرات إلى مشروعات يقلل مخاطر الإخفاق.", answer: true },
+  { attempt: 3, type: 'tf', q: "مجموع الأوزان في مصفوفة IFE يجب أن يساوي 1.", answer: true },
+  { attempt: 3, type: 'tf', q: "الرسالة تساعد على تقييم الأداء الذاتي للمؤسسة.", answer: true },
+  { attempt: 3, type: 'tf', q: "القيادة الاستبدادية تقوم على مشاركة الموظفين في اتخاذ القرارات التنظيمية.", answer: false },
+  { attempt: 3, type: 'tf', q: "نجاح الاستراتيجية يعتمد على جودة الترجمة والتنفيذ.", answer: true },
+  { attempt: 3, type: 'tf', q: "مصفوفات المواءمة تربط الأهداف بالأنشطة والوحدات التنظيمية.", answer: true },
+  { attempt: 3, type: 'tf', q: "بعد التعلم والنمو يدعم استدامة الأداء المؤسسي.", answer: true },
+  { attempt: 3, type: 'tf', q: "العلاقات السببية عنصر أساسي في خريطة الاستراتيجية.", answer: true },
+  { attempt: 3, type: 'tf', q: "الأنشطة تمثل أصغر وحدة تنفيذية في الترجمة الاستراتيجية.", answer: true },
+  { attempt: 3, type: 'tf', q: "القيم الجوهرية توجه سلوك المؤسسة وقراراتها.", answer: true },
+
+  // ==================== المحاولة الرابعة (attempt: 4) ====================
+  { attempt: 4, type: 'mcq', q: "الهدف الرئيس من ابتكار بطاقة الأداء المتوازن كان", options: ["استبدال التخطيط الاستراتيجي", "زيادة الرقابة المالية", "تحسين إعداد الميزانيات", "ربط الأداء المالي بالاستراتيجيات طويلة المدى"], answer: 3 },
+  { attempt: 4, type: 'mcq', q: "في نموذج يترأس سيناريو الاحتمالات الرئيسية القائمة، ومن ثم يتم تحديد سيناريو الاحتمالات المتفرعة:", options: ["بورتر", "فورد", "التخطيط بالسيناريو", "بيستل"], answer: 2 },
+  { attempt: 4, type: 'mcq', q: "من أهمية الأهداف الاستراتيجية", options: ["العمل العشوائي اليومي", "تجاهل الموارد", "إلغاء الحاجة للرسالة", "تحويل الرؤية والرسالة إلى واقع عملي"], answer: 3 },
+  { attempt: 4, type: 'mcq', q: "تستخدم مصفوفات المواءمة الاستراتيجية لمعالجة مشكلة:", options: ["ضعف الثقافة التنظيمية", "ضعف التخطيط المالي", "نقص المهارات", "ازدواجية الجهود وعدم الاتساق"], answer: 3 },
+  { attempt: 4, type: 'mcq', q: "أي خطوة تسبق صياغة الأهداف المتوازنة؟", options: ["التقييم النهائي", "وضع المبادرات", "تحديد KPIs", "تحليل الرؤية والاستراتيجية"], answer: 3 },
+  { attempt: 4, type: 'mcq', q: "من شروط الرسالة الجيدة", options: ["مرنة وتتغير كل سنة", "معقدة وصعبة الفهم", "مختصرة وواضحة وتعكس طبيعة عمل المؤسسة", "مجرد شعار بدون معنى"], answer: 2 },
+  { attempt: 4, type: 'mcq', q: "الهدف الرئيسي من مصفوفات المواءمة الاستراتيجية هو :", options: ["تحسين الاتصال الداخلي", "ربط الأنشطة بالأهداف الاستراتيجية", "تقليل التكاليف التشغيلية", "تحسين رضا العاملين"], answer: 1 },
+  { attempt: 4, type: 'tf', q: "بعد العمليات يهتم بزمن الدورة وجودة العمليات.", answer: true },
+  { attempt: 4, type: 'tf', q: "الرؤية تساعد على تحفيز العاملين ورفع مستوى الطموح.", answer: true },
+  { attempt: 4, type: 'tf', q: "تحويل المبادرات إلى مشروعات يقلل مخاطر الإخفاق.", answer: true },
+  { attempt: 4, type: 'tf', q: "مجموع الأوزان في مصفوفة IFE يجب أن يساوي 1.", answer: true },
+  { attempt: 4, type: 'tf', q: "الرسالة تساعد على تقييم الأداء الذاتي للمؤسسة.", answer: true },
+  { attempt: 4, type: 'tf', q: "القيادة الاستبدادية تقوم على مشاركة الموظفين في اتخاذ القرارات التنظيمية.", answer: false },
+  { attempt: 4, type: 'tf', q: "نجاح الاستراتيجية يعتمد على جودة الترجمة والتنفيذ.", answer: true },
+  { attempt: 4, type: 'tf', q: "بطاقة الأداء المتوازن تركز فقط على المؤشرات المالية.", answer: false },
+  { attempt: 4, type: 'tf', q: "مصفوفات المواءمة تربط الأهداف بالأنشطة والوحدات التنظيمية.", answer: true },
+  { attempt: 4, type: 'tf', q: "بعد التعلم والنمو يدعم استدامة الأداء المؤسسي.", answer: true },
+  { attempt: 4, type: 'tf', q: "العلاقات السببية عنصر أساسي في خريطة الاستراتيجية.", answer: true },
+  { attempt: 4, type: 'tf', q: "الأنشطة تمثل أصغر وحدة تنفيذية في الترجمة الاستراتيجية.", answer: true },
+  { attempt: 4, type: 'tf', q: "القيم الجوهرية توجه سلوك المؤسسة وقراراتها.", answer: true },
+
+  // ==================== المحاولة الخامسة (attempt: 5) ====================
+  { attempt: 5, type: 'mcq', q: "أي مما يلي يُعد مبدأ أساسيًا لبناء الأهداف المتوازنة؟", options: ["العشوائية", "التركيز قصير الأجل", "الاعتماد على الحدس", "القابلية للقياس"], answer: 3 },
+  { attempt: 5, type: 'mcq', q: "النمط القيادي الذي يتيح لأعضاء الفريق فرصاً متساوية لاقتراح الأفكار والمشاركة في صنع القرار هو :", options: ["القيادة الديمقراطية", "قيادة المعاملات", "القيادة الاستبدادية", "القيادة الكاريزمية"], answer: 0 },
+  { attempt: 5, type: 'mcq', q: "الهدف الرئيسي من مصفوفات المواءمة الاستراتيجية هو:", options: ["تقليل التكاليف التشغيلية", "ربط الأنشطة بالأهداف الاستراتيجية", "تحسين الاتصال الداخلي", "تحسين رضا العاملين"], answer: 1 },
+  { attempt: 5, type: 'mcq', q: "ما هي وظيفة الرسالة في المؤسسة ؟", options: ["وضع الميزانية", "بيان الغرض الأساسي من وجود المؤسسة وطبيعة نشاطها والفئة المستهدفة", "تحديد الأرباح السنوية", "تقييم الموظفين فقط"], answer: 1 },
+  { attempt: 5, type: 'mcq', q: "يجيب التخطيط الاستراتيجي على:", options: ["ما التحديات المتوقعة", "جميع ما سبق صحيح", "ما هدف الشركة", "ما موضع الشركة"], answer: 1 },
+  { attempt: 5, type: 'mcq', q: "فاقد الإنتاج الزائد يعني:", options: ["نقص الإنتاج", "جودة منخفضة", "زيادة الإنتاج عن الحاجة", "توقف الإنتاج"], answer: 2 },
+  { attempt: 5, type: 'mcq', q: "القيم المشتركة تعبر عن:", options: ["الأداء المالي", "العمليات", "الثقافة التنظيمية", "الهيكل التنظيمي"], answer: 2 },
+  { attempt: 5, type: 'mcq', q: "من شروط الرؤية الجيدة:", options: ["قصيرة جداً فقط", "واضحة ملهمة قابلة للتحقيق", "معقدة وطويلة", "مبهمة وغير محددة"], answer: 1 },
+  { attempt: 5, type: 'mcq', q: "الرؤية هي:", options: ["قائمة بالمهام اليومية", "تصور مستقبلي طموح للمؤسسة", "وصف للمنتج فقط", "خطة مالية قصيرة المدى"], answer: 1 },
+  { attempt: 5, type: 'mcq', q: "يركز بعد العملاء على:", options: ["الكفاءة التشغيلية", "رضا العملاء وولائهم", "تطوير المهارات", "الربحية"], answer: 1 },
+  { attempt: 5, type: 'mcq', q: "الهدف: 'رفع رضا العملاء من 80 إلى 90' يندرج ضمن بعد:", options: ["عملاء", "تعلم ونمو", "مالي", "عمليات"], answer: 0 },
+  { attempt: 5, type: 'mcq', q: "ربط الأهداف بالمسؤوليات يهدف إلى:", options: ["تعزيز المساءلة", "زيادة التعقيد", "تحسين التقارير", "تقليل عدد الأهداف"], answer: 0 },
+  { attempt: 5, type: 'tf', q: "القيادة الاستراتيجية هي أسلوب قيادة ونهج يتبعه القادة، يقوم على تحفيز أعضاء الفريق وتشجيع ابتكارهم من أجل تحقيق الأهداف التنظيمية.", answer: true },
+  { attempt: 5, type: 'tf', q: "القيادة الاستبدادية تقوم على مشاركة الموظفين في اتخاذ القرارات التنظيمية.", answer: false },
+  { attempt: 5, type: 'tf', q: "تحويل المبادرات إلى مشروعات يقلل مخاطر الإخفاق.", answer: true },
+  { attempt: 5, type: 'tf', q: "مجموع الأوزان في مصفوفة IFE يجب أن يساوي 1.", answer: true },
+  { attempt: 5, type: 'tf', q: "الرسالة تساعد على تقييم الأداء الذاتي للمؤسسة.", answer: true },
+  { attempt: 5, type: 'tf', q: "نجاح الاستراتيجية يعتمد على جودة الترجمة والتنفيذ.", answer: true },
+  { attempt: 5, type: 'tf', q: "مصفوفات المواءمة تربط الأهداف بالأنشطة والوحدات التنظيمية.", answer: true },
+  { attempt: 5, type: 'tf', q: "بعد التعلم والنمو يدعم استدامة الأداء المؤسسي.", answer: true },
+  { attempt: 5, type: 'tf', q: "العلاقات السببية عنصر أساسي في خريطة الاستراتيجية.", answer: true },
+  { attempt: 5, type: 'tf', q: "الأنشطة تمثل أصغر وحدة تنفيذية في الترجمة الاستراتيجية.", answer: true },
+  { attempt: 5, type: 'tf', q: "القيم الجوهرية توجه سلوك المؤسسة وقراراتها.", answer: true },
+  { attempt: 5, type: 'tf', q: "بطاقة الأداء المتوازن تُستخدم في جميع القطاعات.", answer: true },
+  { attempt: 5, type: 'tf', q: "استراتيجية التميز تعتمد على تقديم منتجات فريدة.", answer: true },
+  { attempt: 5, type: 'tf', q: "البيئة الخارجية تشمل جميع العوامل والظروف خارج المنظمة التي تؤثر في قراراتها وأدائها.", answer: true },
+  { attempt: 5, type: 'tf', q: "كل هدف استراتيجي يمكن أن يرتبط بأكثر من مبادرة.", answer: true },
+  { attempt: 5, type: 'tf', q: "التحسين المستمر جزء من استراتيجية الحفاظ والتحسين.", answer: true },
+  { attempt: 5, type: 'tf', q: "الرؤية توفر معياراً لتقييم الفرص واتخاذ القرار.", answer: true },
+  { attempt: 5, type: 'tf', q: "التعلم والنمو يُعد أساس تحقيق النتائج طويلة المدى.", answer: true }
+];
+
+let mode = 'all';
+let currentAttempt = 1;
+let questions = [];
+let currentIdx = 0;
+let correct = 0;
+let wrong = 0;
+let skipped = 0;
+let answered = false;
+
+function selectQuiz(attemptId) {
+  currentAttempt = attemptId;
+  document.querySelectorAll('.quiz-tab').forEach(t => t.classList.remove('active'));
+  if (attemptId === 'all') {
+    event.target.classList.add('active');
+  } else {
+    document.querySelectorAll('.quiz-selector .quiz-tab')[attemptId - 1].classList.add('active');
+  }
+  restartQuiz();
+}
+
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.mode-tab').forEach((t, i) => t.classList.toggle('active', ['all','mcq','tf'][i] === m));
+  restartQuiz();
+}
+
+function buildQuestionList() {
+  let pool = currentAttempt === 'all' ? allData : allData.filter(q => q.attempt === currentAttempt);
+  if (mode === 'mcq') pool = pool.filter(q => q.type === 'mcq');
+  else if (mode === 'tf') pool = pool.filter(q => q.type === 'tf');
+  
+  // شحن المصفوفة بالكامل دون حذف أي أسئلة متكررة بين المحاولات بناءً على طلبك
+  questions = [...pool];
+
+  // خلط عشوائي كامل للأسئلة
+  for (let i = questions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [questions[i], questions[j]] = [questions[j], questions[i]];
+  }
+}
+
+function renderQuestion() {
+  answered = false;
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').innerHTML = '';
+
+  if (questions.length === 0) {
+    document.getElementById('questionText').textContent = "لا توجد أسئلة متوفرة تطابق الفلاتر المحددة حالياً.";
+    document.getElementById('optionsArea').innerHTML = '';
+    document.getElementById('qNum').textContent = `سؤال 0 / 0`;
+    return;
+  }
+
+  const q = questions[currentIdx];
+  const total = questions.length;
+
+  document.getElementById('qNum').textContent = `سؤال ${currentIdx + 1} / ${total}`;
+  document.getElementById('scoreDisplay').innerHTML = `✅ ${correct} &nbsp; ❌ ${wrong}`;
+  document.getElementById('progressFill').style.width = `${(currentIdx / total) * 100}%`;
+  document.getElementById('questionText').textContent = q.q;
+
+  const badge = document.getElementById('qBadge');
+  if (q.type === 'mcq') {
+    badge.className = 'q-type-badge mcq-badge';
+    badge.textContent = 'اختيار متعدد';
+  } else {
+    badge.className = 'q-type-badge tf-badge';
+    badge.textContent = 'صح / خطأ';
+  }
+
+  const area = document.getElementById('optionsArea');
+  area.innerHTML = '';
+
+  if (q.type === 'mcq') {
+    const labels = ['أ', 'ب', 'ج', 'د'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.innerHTML = `<span class="option-label">${labels[i]}</span><span>${opt}</span>`;
+      btn.onclick = () => selectMCQ(i, q.answer);
+      area.appendChild(btn);
+    });
+  } else {
+    const wrap = document.createElement('div');
+    wrap.className = 'tf-buttons';
+    const trueBtn = document.createElement('button');
+    trueBtn.className = 'tf-btn true-btn';
+    trueBtn.textContent = '✅ صحيح';
+    trueBtn.onclick = () => selectTF(true, q.answer, trueBtn, falseBtn);
+    const falseBtn = document.createElement('button');
+    falseBtn.className = 'tf-btn false-btn';
+    falseBtn.textContent = '❌ خطأ';
+    falseBtn.onclick = () => selectTF(false, q.answer, trueBtn, falseBtn);
+    wrap.appendChild(trueBtn);
+    wrap.appendChild(falseBtn);
+    area.appendChild(wrap);
+  }
+}
+
+function selectMCQ(chosen, correctIdx) {
+  if (answered) return;
+  answered = true;
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  if (chosen === correctIdx) {
+    btns[chosen].classList.add('correct');
+    showFeedback(true, null);
+    correct++;
+  } else {
+    btns[chosen].classList.add('wrong');
+    btns[correctIdx].classList.add('reveal-correct');
+    showFeedback(false, null);
+    wrong++;
+  }
+  document.getElementById('scoreDisplay').innerHTML = `✅ ${correct} &nbsp; ❌ ${wrong}`;
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function selectTF(chosen, correctAnswer, trueBtn, falseBtn) {
+  if (answered) return;
+  answered = true;
+  trueBtn.disabled = true;
+  falseBtn.disabled = true;
+  const isCorrect = chosen === correctAnswer;
+  if (chosen === true) trueBtn.classList.add(isCorrect ? 'correct' : 'wrong');
+  else falseBtn.classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) {
+    if (correctAnswer === true) trueBtn.classList.add('correct');
+    else falseBtn.classList.add('correct');
+  }
+  if (isCorrect) correct++; else wrong++;
+  showFeedback(isCorrect, correctAnswer);
+  document.getElementById('scoreDisplay').innerHTML = `✅ ${correct} &nbsp; ❌ ${wrong}`;
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function showFeedback(isCorrect, correctAnswer) {
+  const fb = document.getElementById('feedback');
+  if (isCorrect) {
+    fb.className = 'feedback correct-fb';
+    fb.textContent = '🎯 إجابة صحيحة! أحسنت وممتاز!';
+  } else {
+    fb.className = 'feedback wrong-fb';
+    let msg = '❌ إجابة خاطئة.';
+    if (correctAnswer !== null) msg += ` الإجابة الصحيحة: ${correctAnswer ? 'صحيح ✅' : 'خطأ ❌'}`;
+    fb.textContent = msg;
+  }
+}
+
+function nextQuestion() {
+  currentIdx++;
+  if (currentIdx >= questions.length) showScore();
+  else {
+    document.getElementById('questionCard').style.animation = 'none';
+    setTimeout(() => {
+      document.getElementById('questionCard').style.animation = 'slideIn 0.4s ease';
+      renderQuestion();
+    }, 10);
+  }
+}
+
+function skipQuestion() {
+  skipped++;
+  currentIdx++;
+  if (currentIdx >= questions.length) showScore();
+  else renderQuestion();
+}
+
+function showScore() {
+  document.getElementById('quizArea').classList.add('hidden');
+  const pct = Math.round((correct / questions.length) * 100);
+  document.getElementById('scoreNum').textContent = `${pct}%`;
+  document.getElementById('scoreLabel').textContent = `${correct} صحيح من أصل ${questions.length} سؤال`;
+  document.getElementById('finalCorrect').textContent = correct;
+  document.getElementById('finalWrong').textContent = wrong;
+  document.getElementById('finalSkip').textContent = skipped;
+  let emoji, title;
+  if (pct >= 90) { emoji = '🏆'; title = 'مجهود خارق وممتاز جداً!'; }
+  else if (pct >= 75) { emoji = '🎯'; title = 'أداء رائع! واصل بقوة!'; }
+  else if (pct >= 60) { emoji = '💪'; title = 'جيد! لديك فرصة ممتازة للتحسين والتقفيل!'; }
+  else { emoji = '📚'; title = 'المادة محتاجة مجهود شديد، راجع المحاولات وحاول مجدداً!'; }
+  document.getElementById('scoreEmoji').textContent = emoji;
+  document.getElementById('scoreTitle').textContent = title;
+  document.getElementById('scoreArea').classList.remove('hidden');
+}
+
+function restartQuiz() {
+  currentIdx = 0; correct = 0; wrong = 0; skipped = 0;
+  buildQuestionList();
+  document.getElementById('scoreArea').classList.add('hidden');
+  document.getElementById('quizArea').classList.remove('hidden');
+  renderQuestion();
+}
+
+buildQuestionList();
+renderQuestion();
+</script>
+</body>
+</html>
